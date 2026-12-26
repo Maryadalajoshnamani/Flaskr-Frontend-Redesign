@@ -1,68 +1,101 @@
-Flaskr
-======
+Flaskr Frontend Redesign
+========================
 
-The basic blog app built in the Flask `tutorial`_.
+Project Overview
+----------------
 
-.. _tutorial: https://flask.palletsprojects.com/tutorial/
+Flaskr Frontend Redesign is a modern, responsive blog application built with
+Flask. This project refreshes the tutorial application's presentation with
+HTML, CSS, and Jinja2 templates while preserving the original Flask backend
+functionality.
 
+Key Features
+------------
 
-Install
--------
+* User registration, login, and logout.
+* Create, view, edit, and delete blog posts.
+* Authentication-protected post actions and author-based edit and delete
+  controls.
+* Responsive navigation, post cards, and forms.
+* A blue, white, and lavender gradient design with navy headings, soft card
+  shadows, and rounded corners.
 
-**Be sure to use the same version of the code as the version of the docs
-you're reading.** You probably want the latest tagged version, but the
-default Git version is the main branch. ::
+Technologies Used
+-----------------
 
-    # clone the repository
-    $ git clone https://github.com/pallets/flask
-    $ cd flask
-    # checkout the correct version
-    $ git tag  # shows the tagged versions
-    $ git checkout latest-tag-found-above
-    $ cd examples/tutorial
+* Python
+* Flask
+* HTML5
+* CSS3
+* Jinja2
+* SQLite
+* Git and GitHub
 
-Create a virtualenv and activate it::
-
-    $ python3 -m venv .venv
-    $ . .venv/bin/activate
-
-Or on Windows cmd::
-
-    $ py -3 -m venv .venv
-    $ .venv\Scripts\activate.bat
-
-Install Flaskr::
-
-    $ pip install -e .
-
-Or if you are using the main branch, install Flask from source before
-installing Flaskr::
-
-    $ pip install -e ../..
-    $ pip install -e .
-
-
-Run
----
+Project Structure
+-----------------
 
 .. code-block:: text
 
-    $ flask --app flaskr init-db
-    $ flask --app flaskr run --debug
+   Flaskr-Frontend-Redesign/
+   |-- flaskr/
+   |   |-- __init__.py       Application factory and setup
+   |   |-- auth.py           Registration and authentication views
+   |   |-- blog.py           Blog post views
+   |   |-- db.py             SQLite database helpers
+   |   |-- schema.sql        Database schema
+   |   |-- static/
+   |   |   `-- style.css     Frontend styles and responsive layout
+   |   `-- templates/
+   |       |-- base.html
+   |       |-- auth/
+   |       |   |-- login.html
+   |       |   `-- register.html
+   |       `-- blog/
+   |           |-- create.html
+   |           |-- index.html
+   |           `-- update.html
+   |-- tests/
+   |-- LICENSE.txt
+   |-- pyproject.toml
+   `-- README.rst
 
-Open http://127.0.0.1:5000 in a browser.
+Installation Instructions (Windows PowerShell)
+-----------------------------------------------
 
+Run these commands from the project root in PowerShell:
 
-Test
-----
+.. code-block:: powershell
 
-::
+   py -3 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   pip install -e .
+   flask --app flaskr init-db
+   flask --app flaskr run --debug
 
-    $ pip install '.[test]'
-    $ pytest
+Open the application at `http://127.0.0.1:5000 <http://127.0.0.1:5000>`_.
 
-Run with coverage report::
+Testing
+-------
 
-    $ coverage run -m pytest
-    $ coverage report
-    $ coverage html  # open htmlcov/index.html in a browser
+Install the project's test extra and run the test suite from the project root:
+
+.. code-block:: powershell
+
+   pip install -e ".[test]"
+   pytest
+
+The existing test suite includes coverage for application setup, database
+initialization, registration and authentication, blog routes, author access
+controls, and post creation, editing, validation, and deletion. These are the
+areas covered by the tests; this README does not report a test run or claim
+that the tests have passed.
+
+Author and Attribution
+----------------------
+
+This repository is a frontend redesign of the Flask tutorial's Flaskr blog
+application by Pallets. The redesign updates the HTML and CSS presentation;
+the tutorial backend functionality is preserved.
+
+The original Pallets copyright notice and BSD 3-Clause license are retained in
+``LICENSE.txt``. See that file for the full license text.
